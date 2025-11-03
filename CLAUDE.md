@@ -31,9 +31,10 @@ Add a test when it would catch a regression that review, the type checker, and n
 
 ## Git
 
-- Commit only when asked.
-- Work on a feature branch off `main`. Names: `feature/`, `fix/`, `improvement/`, or `refactor/`, in kebab-case.
-- Prefix a commit message only for a bug fix (`fix:`) or a pure refactor (`refactor:`).
+- Work on a branch off `main`: `feature/Backlog-123-short-name`, `fix/Backlog-456-short-name`, or `chore/short-name`.
+- Commit message: `Backlog-123: imperative summary`. Leave out the key only for chores without a ticket.
+- Merge to `main` with `--no-ff` through a pull request.
+- Update `CHANGELOG.md` for each release and tag it `vX.Y`.
 - Do not force-push, skip hooks, or amend a commit that has already been pushed.
 
 ## Agent context
