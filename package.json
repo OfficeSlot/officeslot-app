@@ -8,18 +8,24 @@
       "start": "next start",
       "lint": "eslint",
       "check": "tsc --noEmit",
-      "format": "prettier --write \"**/*.{js,ts,tsx,mjs,json,css,md}\""
+      "format": "prettier --write \"**/*.{js,ts,tsx,mjs,json,css,md}\"",
+      "db:push": "drizzle-kit push",
+      "db:studio": "drizzle-kit studio"
    },
    "dependencies": {
+      "better-sqlite3": "^11.8.1",
+      "drizzle-orm": "^0.38.3",
       "next": "16.4.1",
       "react": "19.3.0",
       "react-dom": "19.3.0"
    },
    "devDependencies": {
       "@tailwindcss/turbopack": "^4",
+      "@types/better-sqlite3": "^7.6.12",
       "@types/node": "^20",
       "@types/react": "^19",
       "@types/react-dom": "^19",
+      "drizzle-kit": "^0.29.1",
       "eslint": "^9",
       "eslint-config-next": "16.4.1",
       "prettier": "^3.9.10",
