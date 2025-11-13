@@ -33,3 +33,29 @@ export const floors = sqliteTable("floors", {
       .notNull()
       .default(sql`(unixepoch())`),
 });
+
+export const deskStatuses = [
+   "available",
+   "unavailable",
+   "maintenance",
+] as const;
+
+export const desks = sqliteTable("desks", {
+   deskId: text("desk_id")
+      .primaryKey()
+      .$defaultFn(() => `dsk_${crypto.randomUUID()}`),
+   floorId: text("floor_id")
+      .notNull()
+      .references(() => floors.floorId, { onDelete: "cascade" }),
+   name: text("name").notNull(),
+   positionX: integer("position_x"),
+   positionY: integer("position_y"),
+   status: text("status", { enum: deskStatuses })
+      .notNull()
+      .default("available"),
+   createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
+
+export type DeskStatus = (typeof deskStatuses)[number];
