@@ -18,3 +18,18 @@ export const offices = sqliteTable("offices", {
       .notNull()
       .default(sql`(unixepoch())`),
 });
+
+export const floors = sqliteTable("floors", {
+   floorId: text("floor_id")
+      .primaryKey()
+      .$defaultFn(() => `flr_${crypto.randomUUID()}`),
+   officeId: text("office_id")
+      .notNull()
+      .references(() => offices.officeId, { onDelete: "cascade" }),
+   name: text("name").notNull(),
+   floorNumber: integer("floor_number").notNull(),
+   mapUrl: text("map_url"),
+   createdAt: integer("created_at", { mode: "timestamp" })
+      .notNull()
+      .default(sql`(unixepoch())`),
+});
