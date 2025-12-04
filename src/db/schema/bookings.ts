@@ -24,5 +24,6 @@ export const bookings = sqliteTable(
       index("bookings_desk_id_idx").on(table.deskId),
       index("bookings_user_id_idx").on(table.userId),
       index("bookings_date_idx").on(table.date),
+      index("bookings_desk_date_unique").on(table.deskId, table.date).unique(),
    ]
 );

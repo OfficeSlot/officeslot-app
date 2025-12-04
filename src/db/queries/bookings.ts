@@ -16,8 +16,15 @@ export async function createBooking(data: {
    userId: string;
    date: Date;
 }) {
-   const result = await db.insert(bookings).values(data).returning();
-   return result[0];
+   try {
+      const result = await db.insert(bookings).values(data).returning();
+      return result[0];
+   } catch (error) {
+      if (error instanceof Error && error.message.includes("UNIQUE")) {
+         throw new Error("This desk is already booked for the selected date");
+      }
+      throw error;
+   }
 }
 
 export async function deleteBooking(bookingId: string) {
