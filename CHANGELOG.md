@@ -4,6 +4,20 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.2] - 2025-12-05
+
+### Added
+
+- Desk booking API endpoints (POST and GET)
+- Web interface for booking desks
+- Booking cancellation functionality
+- Dashboard view of upcoming bookings
+- Unique constraint to prevent double-booking the same desk
+
+### Fixed
+
+- Same desk can no longer be booked twice by different users for the same date
+
 ## [0.1] - 2025-11-21
 
 ### Added
