@@ -1,5 +1,11 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import {
+   index,
+   integer,
+   sqliteTable,
+   text,
+   uniqueIndex,
+} from "drizzle-orm/sqlite-core";
 import { desks } from "./offices";
 import { users } from "./users";
 
@@ -24,6 +30,6 @@ export const bookings = sqliteTable(
       index("bookings_desk_id_idx").on(table.deskId),
       index("bookings_user_id_idx").on(table.userId),
       index("bookings_date_idx").on(table.date),
-      index("bookings_desk_date_unique").on(table.deskId, table.date).unique(),
+      uniqueIndex("bookings_desk_date_unique").on(table.deskId, table.date),
    ]
 );
