@@ -35,6 +35,8 @@ export const floors = sqliteTable(
       name: text("name").notNull(),
       floorNumber: integer("floor_number").notNull(),
       mapUrl: text("map_url"),
+      uploadedAt: integer("uploaded_at", { mode: "timestamp" }),
+      uploadedBy: text("uploaded_by"),
       createdAt: integer("created_at", { mode: "timestamp" })
          .notNull()
          .default(sql`(unixepoch())`),
