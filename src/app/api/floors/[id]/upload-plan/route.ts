@@ -4,6 +4,8 @@ import { floors } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { saveFloorPlan } from "@/lib/floorplans";
 
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
 export async function POST(
    request: NextRequest,
    { params }: { params: Promise<{ id: string }> }
@@ -14,6 +16,13 @@ export async function POST(
 
    if (!file) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
+   }
+
+   if (file.size > MAX_FILE_SIZE) {
+      return NextResponse.json(
+         { error: "File too large. Maximum size is 10MB" },
+         { status: 413 }
+      );
    }
 
    const filepath = await saveFloorPlan(id, file);
