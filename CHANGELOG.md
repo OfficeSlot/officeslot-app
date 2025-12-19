@@ -4,6 +4,19 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.3] - 2025-12-19
+
+### Added
+
+- Floor plan image upload with configurable storage directory
+- Tracking of upload timestamp and admin user
+- Floor plan view showing desk positions
+- File size limit (10MB) for floor plan uploads with friendly error messages
+
+### Fixed
+
+- Large floor plan PNG files no longer fail to upload
+
 ## [0.2] - 2025-12-05
 
 ### Added
