@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db } from "../client";
-import { users, type UserRole, type UserStatus } from "../schema";
+import { users, accounts, type UserRole, type UserStatus } from "../schema";
 
 export async function getUserById(userId: string) {
    return db.query.users.findFirst({
@@ -28,6 +28,22 @@ export async function createUser(data: {
    role?: UserRole;
    status?: UserStatus;
 }) {
+   const account = await db.query.accounts.findFirst({
+      where: (accounts, { eq }) => eq(accounts.accountId, data.accountId),
+   });
+
+   if (!account) {
+      throw new Error("Account not found");
+   }
+
+   const userCount = await db.query.users.findMany({
+      where: (users, { eq }) => eq(users.accountId, data.accountId),
+   });
+
+   if (userCount.length >= account.seatLimit) {
+      throw new Error("Seat limit reached for this account");
+   }
+
    const [user] = await db.insert(users).values(data).returning();
    return user;
 }

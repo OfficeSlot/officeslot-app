@@ -7,6 +7,8 @@ export const accounts = sqliteTable("accounts", {
       .$defaultFn(() => `acc_${crypto.randomUUID()}`),
    name: text("name").notNull(),
    domain: text("domain").notNull(),
+   plan: text("plan").notNull().default("free"),
+   seatLimit: integer("seat_limit").notNull().default(5),
    settings: text("settings", { mode: "json" })
       .$type<Record<string, unknown>>()
       .default({}),
