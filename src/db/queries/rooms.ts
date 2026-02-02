@@ -6,15 +6,27 @@ import {
    updateOutlookEvent,
    deleteOutlookEvent,
 } from "@/lib/outlook";
+import { track } from "@/lib/analytics";
 
 export async function createRoomBooking(data: {
    roomId: string;
    userId: string;
    startTime: Date;
    endTime: Date;
+   accountId: string;
 }) {
    const result = await db.insert(roomBookings).values(data).returning();
    const booking = result[0];
+
+   await track("booking_created", {
+      accountId: data.accountId,
+      userId: data.userId,
+      properties: {
+         roomId: data.roomId,
+         startTime: data.startTime.toISOString(),
+         endTime: data.endTime.toISOString(),
+      },
+   });
 
    const room = await db
       .select()

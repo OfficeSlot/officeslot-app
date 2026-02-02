@@ -3,6 +3,7 @@ import { db } from "@/db/client";
 import { floors } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { saveFloorPlan } from "@/lib/floorplans";
+import { track } from "@/lib/analytics";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -27,6 +28,12 @@ export async function POST(
 
    const filepath = await saveFloorPlan(id, file);
 
+   const floor = await db
+      .select()
+      .from(floors)
+      .where(eq(floors.floorId, id))
+      .limit(1);
+
    await db
       .update(floors)
       .set({
@@ -35,6 +42,13 @@ export async function POST(
          uploadedBy: "admin",
       })
       .where(eq(floors.floorId, id));
+
+   if (floor[0]) {
+      await track("floorplan_uploaded", {
+         accountId: "temp",
+         properties: { floorId: id, filename: file.name },
+      });
+   }
 
    return NextResponse.json({ success: true, path: filepath });
 }

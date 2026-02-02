@@ -1,6 +1,7 @@
 import { and, eq, gte } from "drizzle-orm";
 import { db } from "../client";
 import { bookings } from "../schema";
+import { track } from "@/lib/analytics";
 
 export async function getBooking(bookingId: string) {
    const result = await db
@@ -15,10 +16,19 @@ export async function createBooking(data: {
    deskId: string;
    userId: string;
    date: Date;
+   accountId: string;
 }) {
    try {
       const result = await db.insert(bookings).values(data).returning();
-      return result[0];
+      const booking = result[0];
+
+      await track("booking_created", {
+         accountId: data.accountId,
+         userId: data.userId,
+         properties: { deskId: data.deskId, date: data.date.toISOString() },
+      });
+
+      return booking;
    } catch (error) {
       if (error instanceof Error && error.message.includes("UNIQUE")) {
          throw new Error("This desk is already booked for the selected date");
@@ -27,8 +37,18 @@ export async function createBooking(data: {
    }
 }
 
-export async function deleteBooking(bookingId: string) {
+export async function deleteBooking(
+   bookingId: string,
+   accountId: string,
+   userId: string
+) {
    await db.delete(bookings).where(eq(bookings.bookingId, bookingId));
+
+   await track("booking_cancelled", {
+      accountId,
+      userId,
+      properties: { bookingId },
+   });
 }
 
 export async function getUpcomingBookings(userId: string) {
