@@ -99,9 +99,19 @@ export async function updateRoomBooking(
       .where(eq(roomBookings.bookingId, bookingId));
 }
 
-export async function deleteRoomBooking(bookingId: string) {
+export async function deleteRoomBooking(
+   bookingId: string,
+   accountId: string,
+   userId: string
+) {
    const booking = await getRoomBooking(bookingId);
    if (!booking) return;
+
+   await track("booking_cancelled", {
+      accountId,
+      userId,
+      properties: { bookingId, type: "room" },
+   });
 
    if (booking.outlookEventId) {
       const room = await db
