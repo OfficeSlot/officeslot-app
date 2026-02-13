@@ -4,6 +4,19 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.0] - 2026-02-13
+
+### Added
+
+- Account plan and seat limit management
+- Enforcement of seat limits when inviting users
+- Admin dashboard for managing users and offices
+- Product event tracking system with events table
+- Analytics tracking for booking creation and cancellation
+- Floor plan upload tracking
+- Event types: booking_created, booking_cancelled, check_in, no_show, floorplan_uploaded, feature_enabled, app_version
+- CI/CD workflow with lint, typecheck, and build steps
+
 ## [0.4] - 2026-01-23
 
 ### Added
