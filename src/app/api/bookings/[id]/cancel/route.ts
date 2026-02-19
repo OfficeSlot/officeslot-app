@@ -6,6 +6,8 @@ export async function POST(
    { params }: { params: Promise<{ id: string }> }
 ) {
    const { id } = await params;
-   await deleteBooking(id);
+   const body = await request.json();
+   const { accountId, userId } = body;
+   await deleteBooking(id, accountId, userId);
    return NextResponse.json({ success: true });
 }
