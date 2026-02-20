@@ -1,6 +1,8 @@
 import { auth } from "@/lib/auth";
 import { getUpcomingBookings } from "@/db/queries/bookings";
 
+export const instant = false;
+
 export default async function DashboardPage() {
    const session = await auth();
 
