@@ -10,9 +10,9 @@ export default async function BookPage() {
    }
 
    return (
-      <div className="min-h-screen bg-white dark:bg-gray-900 p-8">
+      <div className="min-h-screen bg-white dark:bg-gray-900 p-4 sm:p-8">
          <div className="max-w-2xl mx-auto">
-            <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
                Book a Desk
             </h1>
             <form className="space-y-4">
