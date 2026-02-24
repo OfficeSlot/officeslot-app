@@ -14,13 +14,23 @@ export async function createRoomBooking(data: {
    startTime: Date;
    endTime: Date;
    accountId: string;
+   platform: "web" | "mobile_web";
 }) {
-   const result = await db.insert(roomBookings).values(data).returning();
+   const result = await db
+      .insert(roomBookings)
+      .values({
+         roomId: data.roomId,
+         userId: data.userId,
+         startTime: data.startTime,
+         endTime: data.endTime,
+      })
+      .returning();
    const booking = result[0];
 
    await track("booking_created", {
       accountId: data.accountId,
       userId: data.userId,
+      platform: data.platform,
       properties: {
          roomId: data.roomId,
          startTime: data.startTime.toISOString(),
@@ -102,12 +112,14 @@ export async function updateRoomBooking(
 export async function deleteRoomBooking(
    bookingId: string,
    accountId: string,
-   userId: string
+   userId: string,
+   platform: "web" | "mobile_web"
 ) {
    const booking = await getRoomBooking(bookingId);
    if (!booking) return;
 
    await track("booking_cancelled", {
+      platform,
       accountId,
       userId,
       properties: { bookingId, type: "room" },

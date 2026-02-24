@@ -17,14 +17,23 @@ export async function createBooking(data: {
    userId: string;
    date: Date;
    accountId: string;
+   platform: "web" | "mobile_web";
 }) {
    try {
-      const result = await db.insert(bookings).values(data).returning();
+      const result = await db
+         .insert(bookings)
+         .values({
+            deskId: data.deskId,
+            userId: data.userId,
+            date: data.date,
+         })
+         .returning();
       const booking = result[0];
 
       await track("booking_created", {
          accountId: data.accountId,
          userId: data.userId,
+         platform: data.platform,
          properties: { deskId: data.deskId, date: data.date.toISOString() },
       });
 
@@ -40,13 +49,15 @@ export async function createBooking(data: {
 export async function deleteBooking(
    bookingId: string,
    accountId: string,
-   userId: string
+   userId: string,
+   platform: "web" | "mobile_web"
 ) {
    await db.delete(bookings).where(eq(bookings.bookingId, bookingId));
 
    await track("booking_cancelled", {
       accountId,
       userId,
+      platform,
       properties: { bookingId },
    });
 }
