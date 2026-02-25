@@ -6,6 +6,7 @@ export async function track(
    data: {
       accountId: string;
       userId?: string;
+      platform: "web" | "mobile_web";
       properties?: Record<string, unknown>;
    }
 ) {
@@ -13,6 +14,7 @@ export async function track(
       eventName,
       accountId: data.accountId,
       userId: data.userId,
+      platform: data.platform,
       properties: data.properties || {},
    });
 }

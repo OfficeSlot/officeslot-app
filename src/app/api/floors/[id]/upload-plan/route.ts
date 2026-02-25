@@ -4,6 +4,7 @@ import { floors } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { saveFloorPlan } from "@/lib/floorplans";
 import { track } from "@/lib/analytics";
+import { getPlatformFromUserAgent } from "@/lib/analytics/user-agent";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -44,8 +45,12 @@ export async function POST(
       .where(eq(floors.floorId, id));
 
    if (floor[0]) {
+      const userAgent = request.headers.get("user-agent") || "";
+      const platform = getPlatformFromUserAgent(userAgent);
+
       await track("floorplan_uploaded", {
          accountId: "temp",
+         platform,
          properties: { floorId: id, filename: file.name },
       });
    }
