@@ -4,6 +4,18 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.1] - 2026-03-06
+
+### Added
+
+- Responsive mobile web UI for desk booking
+- Platform tracking (web vs mobile_web) in analytics events
+- User agent detection for all event tracking
+
+### Fixed
+
+- iOS date picker now displays the correct default date
+
 ## [1.0] - 2026-02-13
 
 ### Added
