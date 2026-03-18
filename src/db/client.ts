@@ -1,14 +1,12 @@
-import { mkdirSync } from "fs";
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
-import { dirname, join } from "path";
+import { neon, neonConfig } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
 
-// data/ is gitignored, so a fresh checkout and the Vercel build have to create it.
-const dbPath = join(process.cwd(), "data", "officeslot.db");
-mkdirSync(dirname(dbPath), { recursive: true });
-const sqlite = new Database(dbPath, { timeout: 15000 });
-sqlite.pragma("busy_timeout = 15000");
-sqlite.pragma("journal_mode = WAL");
+// Next.js patches fetch. A cached query to Neon closes the sign-in request.
+neonConfig.fetchFunction = (input: RequestInfo | URL, init?: RequestInit) => {
+   return fetch(input, { ...init, cache: "no-store" });
+};
 
-export const db = drizzle(sqlite, { schema });
+const databaseUrl = process.env.DATABASE_URL ?? "postgresql://placeholder@localhost/officeslot";
+
+export const db = drizzle(neon(databaseUrl), { schema });

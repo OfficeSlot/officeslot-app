@@ -1,11 +1,10 @@
-import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { accounts } from "./accounts";
 
 export const userRoles = ["admin", "member"] as const;
 export const userStatuses = ["active", "inactive", "invited"] as const;
 
-export const users = sqliteTable(
+export const users = pgTable(
    "users",
    {
       userId: text("user_id")
@@ -17,17 +16,10 @@ export const users = sqliteTable(
       email: text("email").notNull().unique(),
       fullName: text("full_name").notNull(),
       role: text("role", { enum: userRoles }).notNull().default("member"),
-      status: text("status", { enum: userStatuses })
-         .notNull()
-         .default("invited"),
-      createdAt: integer("created_at", { mode: "timestamp" })
-         .notNull()
-         .default(sql`(unixepoch())`),
+      status: text("status", { enum: userStatuses }).notNull().default("invited"),
+      createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
    },
-   (table) => [
-      index("users_email_idx").on(table.email),
-      index("users_account_id_idx").on(table.accountId),
-   ]
+   (table) => [index("users_email_idx").on(table.email), index("users_account_id_idx").on(table.accountId)],
 );
 
 export type UserRole = (typeof userRoles)[number];

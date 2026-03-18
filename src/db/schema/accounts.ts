@@ -1,7 +1,6 @@
-import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
-export const accounts = sqliteTable("accounts", {
+export const accounts = pgTable("accounts", {
    accountId: text("account_id")
       .primaryKey()
       .$defaultFn(() => `acc_${crypto.randomUUID()}`),
@@ -9,10 +8,6 @@ export const accounts = sqliteTable("accounts", {
    domain: text("domain").notNull(),
    plan: text("plan").notNull().default("free"),
    seatLimit: integer("seat_limit").notNull().default(5),
-   settings: text("settings", { mode: "json" })
-      .$type<Record<string, unknown>>()
-      .default({}),
-   createdAt: integer("created_at", { mode: "timestamp" })
-      .notNull()
-      .default(sql`(unixepoch())`),
+   settings: jsonb("settings").$type<Record<string, unknown>>().default({}),
+   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });

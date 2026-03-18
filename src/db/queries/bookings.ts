@@ -4,11 +4,7 @@ import { bookings } from "../schema";
 import { track } from "@/lib/analytics";
 
 export async function getBooking(bookingId: string) {
-   const result = await db
-      .select()
-      .from(bookings)
-      .where(eq(bookings.bookingId, bookingId))
-      .limit(1);
+   const result = await db.select().from(bookings).where(eq(bookings.bookingId, bookingId)).limit(1);
    return result[0];
 }
 
@@ -39,7 +35,9 @@ export async function createBooking(data: {
 
       return booking;
    } catch (error) {
-      if (error instanceof Error && error.message.includes("UNIQUE")) {
+      const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+      const message = error instanceof Error ? error.message : "";
+      if (code === "23505" || message.includes("UNIQUE") || message.includes("duplicate key")) {
          throw new Error("This desk is already booked for the selected date");
       }
       throw error;
@@ -50,7 +48,7 @@ export async function deleteBooking(
    bookingId: string,
    accountId: string,
    userId: string,
-   platform: "web" | "mobile_web"
+   platform: "web" | "mobile_web",
 ) {
    await db.delete(bookings).where(eq(bookings.bookingId, bookingId));
 

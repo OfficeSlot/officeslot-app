@@ -1,30 +1,20 @@
-import { signIn } from "@/lib/auth";
+import { requestMagicLink } from "./actions";
+
+export const instant = false;
 
 export default function LoginPage() {
    return (
       <main className="flex min-h-screen items-center justify-center p-4">
          <div className="w-full max-w-md space-y-8">
             <div className="text-center">
-               <h1 className="text-4xl font-semibold tracking-tight">
-                  OfficeSlot
-               </h1>
-               <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-                  Sign in to your account
-               </p>
+               <h1 className="text-4xl font-semibold tracking-tight">OfficeSlot</h1>
+               <p className="mt-2 text-neutral-600 dark:text-neutral-400">Sign in to your account</p>
             </div>
 
-            <form
-               action={async (formData: FormData) => {
-                  "use server";
-                  await signIn("nodemailer", formData);
-               }}
-               className="mt-8 space-y-6"
-            >
+            <form action={requestMagicLink} className="mt-8 space-y-6">
+               <input type="hidden" name="redirectTo" value="/dashboard" />
                <div>
-                  <label
-                     htmlFor="email"
-                     className="block text-sm font-medium text-neutral-900 dark:text-neutral-100"
-                  >
+                  <label htmlFor="email" className="block text-sm font-medium text-neutral-900 dark:text-neutral-100">
                      Email address
                   </label>
                   <input

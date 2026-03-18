@@ -34,4 +34,4 @@ pnpm dev
 
 Open http://localhost:3000.
 
-In development, magic link emails are logged to the console.
+Sign-in emails go out through Mailgun when `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, and `EMAIL_FROM` are set. Otherwise the magic link is logged to the console.

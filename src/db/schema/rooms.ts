@@ -1,9 +1,8 @@
-import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { floors } from "./offices";
 import { users } from "./users";
 
-export const rooms = sqliteTable(
+export const rooms = pgTable(
    "rooms",
    {
       roomId: text("room_id")
@@ -14,14 +13,12 @@ export const rooms = sqliteTable(
          .references(() => floors.floorId, { onDelete: "cascade" }),
       name: text("name").notNull(),
       capacity: integer("capacity").notNull(),
-      createdAt: integer("created_at", { mode: "timestamp" })
-         .notNull()
-         .default(sql`(unixepoch())`),
+      createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
    },
-   (table) => [index("rooms_floor_id_idx").on(table.floorId)]
+   (table) => [index("rooms_floor_id_idx").on(table.floorId)],
 );
 
-export const roomBookings = sqliteTable(
+export const roomBookings = pgTable(
    "room_bookings",
    {
       bookingId: text("booking_id")
@@ -33,15 +30,13 @@ export const roomBookings = sqliteTable(
       userId: text("user_id")
          .notNull()
          .references(() => users.userId, { onDelete: "cascade" }),
-      startTime: integer("start_time", { mode: "timestamp" }).notNull(),
-      endTime: integer("end_time", { mode: "timestamp" }).notNull(),
+      startTime: timestamp("start_time", { mode: "date" }).notNull(),
+      endTime: timestamp("end_time", { mode: "date" }).notNull(),
       outlookEventId: text("outlook_event_id"),
-      createdAt: integer("created_at", { mode: "timestamp" })
-         .notNull()
-         .default(sql`(unixepoch())`),
+      createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
    },
    (table) => [
       index("room_bookings_room_id_idx").on(table.roomId),
       index("room_bookings_user_id_idx").on(table.userId),
-   ]
+   ],
 );
