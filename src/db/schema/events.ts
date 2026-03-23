@@ -8,6 +8,10 @@ export const eventNames = [
    "floorplan_uploaded",
    "feature_enabled",
    "app_version",
+   "recurring_series_created",
+   "recurring_series_updated",
+   "recurring_series_deleted",
+   "occurrence_cancelled",
 ] as const;
 
 export type EventName = (typeof eventNames)[number];
