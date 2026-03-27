@@ -4,6 +4,16 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.2] - 2026-03-27
+
+### Added
+
+- Recurring desk bookings with weekly schedule
+- Edit recurring booking series (time and weekday)
+- Cancel individual occurrences without affecting entire series
+- Database schema for recurring bookings and cancelled occurrences
+- API endpoints for managing recurring bookings
+
 ## [1.1] - 2026-03-06
 
 ### Added
