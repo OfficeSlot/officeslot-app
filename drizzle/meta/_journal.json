@@ -8,6 +8,13 @@
       "when": 1792417193481,
       "tag": "0000_soft_aaron_stack",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792417947189,
+      "tag": "0001_foamy_omega_sentinel",
+      "breakpoints": true
     }
   ]
 }
