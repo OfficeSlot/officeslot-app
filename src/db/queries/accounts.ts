@@ -8,6 +8,12 @@ export async function getAccountById(accountId: string) {
    });
 }
 
+export async function getAccountByDomain(domain: string) {
+   return db.query.accounts.findFirst({
+      where: eq(accounts.domain, domain),
+   });
+}
+
 export async function createAccount(data: {
    name: string;
    domain: string;

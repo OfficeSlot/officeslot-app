@@ -11,7 +11,7 @@ export const accounts = pgTable("accounts", {
    ssoIdpEntityId: text("sso_idp_entity_id"),
    ssoUrl: text("sso_url"),
    ssoCertificate: text("sso_certificate"),
-   ssoEnforced: integer("sso_enforced", { mode: "boolean" }).notNull().default(false),
+   ssoEnforced: integer("sso_enforced").notNull().default(0),
    settings: jsonb("settings").$type<Record<string, unknown>>().default({}),
    createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 });
