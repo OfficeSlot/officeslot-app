@@ -4,6 +4,17 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.0] - 2026-04-17
+
+### Added
+
+- SAML single sign-on configuration for enterprise accounts
+- SSO enforcement option to require SSO for account domains
+- SSO settings page for administrators
+- Microsoft Entra ID setup guide documentation
+- Account-level SSO configuration fields (IdP entity ID, SSO URL, certificate)
+- SAML assertion consumer service endpoint
+
 ## [1.2] - 2026-03-27
 
 ### Added
