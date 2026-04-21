@@ -14,5 +14,5 @@ export async function checkSsoRequired(email: string): Promise<boolean> {
    }
 
    const account = await getAccountByDomain(domain);
-   return account?.ssoEnforced !== 0;
+   return account !== undefined && account.ssoEnforced !== 0;
 }
