@@ -30,7 +30,7 @@ export async function createBooking(data: {
          accountId: data.accountId,
          userId: data.userId,
          platform: data.platform,
-         properties: { deskId: data.deskId, date: data.date.toISOString() },
+         properties: { deskId: data.deskId, date: data.date.toISOString(), resource: "desk" },
       });
 
       return booking;
@@ -56,7 +56,7 @@ export async function deleteBooking(
       accountId,
       userId,
       platform,
-      properties: { bookingId },
+      properties: { bookingId, resource: "desk" },
    });
 }
 
