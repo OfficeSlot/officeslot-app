@@ -4,6 +4,21 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2.1] - 2026-05-08
+
+### Added
+
+- Parking spaces management for offices
+- Parking booking system with support for standard and accessible spaces
+- Option to book parking together with desk reservations
+- Admin interface for managing parking spaces
+- Account-level parking module configuration
+
+### Fixed
+
+- Sign-in form now correctly sends magic link emails
+- SSO requirement check now only blocks sign-in when account exists and has SSO enforced
+
 ## [2.0] - 2026-04-17
 
 ### Added

@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { createBooking } from "@/db/queries/bookings";
 import { getPlatformFromUserAgent } from "@/lib/analytics/user-agent";
 import { createParkingBooking, getAvailableParkingSpaces } from "@/db/queries/parking";
-import { getUserByEmail } from "@/db/queries/users";
 import { getAccountById } from "@/db/queries/accounts";
 import { db } from "@/db/client";
 import { events } from "@/db/schema";
