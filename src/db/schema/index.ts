@@ -2,6 +2,7 @@ export * from "./accounts";
 export * from "./auth";
 export * from "./bookings";
 export * from "./events";
+export * from "./feature-flags";
 export * from "./offices";
 export * from "./parking";
 export * from "./recurring-bookings";
