@@ -7,4 +7,5 @@ export * from "./offices";
 export * from "./parking";
 export * from "./recurring-bookings";
 export * from "./rooms";
+export * from "./teams";
 export * from "./users";
