@@ -1,5 +1,6 @@
 import { index, integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { accounts } from "./accounts";
+import { zones } from "./teams";
 
 export const offices = pgTable(
    "offices",
@@ -54,6 +55,7 @@ export const desks = pgTable(
       positionX: integer("position_x"),
       positionY: integer("position_y"),
       status: text("status", { enum: deskStatuses }).notNull().default("available"),
+      zoneId: text("zone_id").references(() => zones.zoneId, { onDelete: "set null" }),
       createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
    },
    (table) => [index("desks_floor_id_idx").on(table.floorId)],
