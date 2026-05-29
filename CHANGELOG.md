@@ -4,6 +4,18 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [3.0] - 2026-05-29
+
+### Added
+
+- Feature flag system for account-level feature toggles
+- Team management with zone assignments
+- Zone concept for grouping desks on floors
+- Admin interface for managing teams and zones
+- Team page showing zone assignments and teammate bookings
+- Users can now be assigned to teams
+- Desks can be assigned to zones
+
 ## [2.1] - 2026-05-08
 
 ### Added
