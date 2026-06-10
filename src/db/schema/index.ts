@@ -1,4 +1,5 @@
 export * from "./accounts";
+export * from "./audit-log";
 export * from "./auth";
 export * from "./bookings";
 export * from "./events";
