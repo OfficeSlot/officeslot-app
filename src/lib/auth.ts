@@ -64,4 +64,25 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       signIn: "/login",
       verifyRequest: "/login/verify",
    },
+   callbacks: {
+      async signIn({ user }) {
+         if (user.email) {
+            const { writeAuditLog } = await import("@/lib/audit-log");
+            const { users } = await import("@/db/schema");
+            const { eq } = await import("drizzle-orm");
+            const result = await db.select().from(users).where(eq(users.email, user.email)).limit(1);
+            const dbUser = result[0];
+            if (dbUser) {
+               await writeAuditLog({
+                  accountId: dbUser.accountId,
+                  actorUserId: dbUser.userId,
+                  action: "user_signed_in",
+                  targetType: "user",
+                  targetId: dbUser.userId,
+               });
+            }
+         }
+         return true;
+      },
+   },
 });

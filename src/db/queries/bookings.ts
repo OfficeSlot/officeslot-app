@@ -2,6 +2,7 @@ import { and, eq, gte } from "drizzle-orm";
 import { db } from "../client";
 import { bookings } from "../schema";
 import { track } from "@/lib/analytics";
+import { writeAuditLog } from "@/lib/audit-log";
 
 export async function getBooking(bookingId: string) {
    const result = await db.select().from(bookings).where(eq(bookings.bookingId, bookingId)).limit(1);
@@ -33,6 +34,15 @@ export async function createBooking(data: {
          properties: { deskId: data.deskId, date: data.date.toISOString(), resource: "desk" },
       });
 
+      await writeAuditLog({
+         accountId: data.accountId,
+         actorUserId: data.userId,
+         action: "booking_created",
+         targetType: "booking",
+         targetId: booking.bookingId,
+         metadata: { deskId: data.deskId, date: data.date.toISOString() },
+      });
+
       return booking;
    } catch (error) {
       const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
@@ -57,6 +67,14 @@ export async function deleteBooking(
       userId,
       platform,
       properties: { bookingId, resource: "desk" },
+   });
+
+   await writeAuditLog({
+      accountId,
+      actorUserId: userId,
+      action: "booking_cancelled",
+      targetType: "booking",
+      targetId: bookingId,
    });
 }
 

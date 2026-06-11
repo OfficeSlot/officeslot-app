@@ -2,6 +2,7 @@ import { db } from "@/db/client";
 import { featureFlags } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { track } from "@/lib/analytics";
+import { writeAuditLog } from "@/lib/audit-log";
 
 export async function isFeatureEnabled(accountId: string, flagName: string): Promise<boolean> {
    const result = await db
@@ -30,6 +31,15 @@ export async function enableFeature(
          userId,
          platform,
          properties: { flag: flagName },
+      });
+
+      await writeAuditLog({
+         accountId,
+         actorUserId: userId,
+         action: "feature_flag_enabled",
+         targetType: "feature_flag",
+         targetId: flagName,
+         metadata: { flagName },
       });
    }
 }
