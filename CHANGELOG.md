@@ -4,6 +4,18 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [3.1] - 2026-06-18
+
+### Added
+
+- Audit log tracking for account activity
+- Audit log entries for user sign-in, role changes, invitations, and deactivations
+- Audit log entries for booking creation and cancellation
+- Audit log entries for account and SSO settings changes
+- Audit log entries for feature flag enablement
+- Admin page for viewing audit log entries
+- CSV export functionality for audit log
+
 ## [3.0] - 2026-05-29
 
 ### Added
