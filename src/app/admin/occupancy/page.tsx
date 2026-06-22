@@ -76,12 +76,22 @@ export default async function OccupancyPage({
                      />
                   </div>
                </div>
-               <button
-                  type="submit"
-                  className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-               >
-                  Update
-               </button>
+               <div className="flex gap-4">
+                  <button
+                     type="submit"
+                     className="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+                  >
+                     Update
+                  </button>
+                  {selectedOfficeId && (
+                     <a
+                        href={`/api/occupancy/export?officeId=${selectedOfficeId}&startDate=${startDate}&endDate=${endDate}`}
+                        className="rounded-md bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+                     >
+                        Download CSV
+                     </a>
+                  )}
+               </div>
             </form>
          </div>
 
