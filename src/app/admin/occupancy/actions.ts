@@ -8,6 +8,11 @@ export async function getOccupancyData(officeId: string, startDate: string, endD
    const start = new Date(startDate);
    const end = new Date(endDate);
 
+   const daysDiff = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+   if (daysDiff > 90) {
+      throw new Error("Date range cannot exceed 90 days");
+   }
+
    const byFloorRaw = await db
       .select({
          floorId: floors.floorId,
