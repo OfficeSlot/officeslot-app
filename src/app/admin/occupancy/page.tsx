@@ -2,6 +2,9 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getOfficesByAccount } from "@/db/queries/offices";
 import { getOccupancyData } from "./actions";
+import { db } from "@/db/client";
+import { users } from "@/db/schema";
+import { eq } from "drizzle-orm";
 
 export const instant = false;
 
@@ -11,12 +14,19 @@ export default async function OccupancyPage({
    searchParams: Promise<{ officeId?: string; startDate?: string; endDate?: string }>;
 }) {
    const session = await auth();
-   if (!session?.user?.accountId) {
+   if (!session?.user?.email) {
+      redirect("/login");
+   }
+
+   const result = await db.select().from(users).where(eq(users.email, session.user.email)).limit(1);
+   const user = result[0];
+
+   if (!user) {
       redirect("/login");
    }
 
    const params = await searchParams;
-   const offices = await getOfficesByAccount(session.user.accountId);
+   const offices = await getOfficesByAccount(user.accountId);
 
    const selectedOfficeId = params.officeId || offices[0]?.officeId;
    const today = new Date().toISOString().split("T")[0];
