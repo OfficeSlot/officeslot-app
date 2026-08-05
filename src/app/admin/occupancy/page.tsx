@@ -120,22 +120,14 @@ export default async function OccupancyPage({
                            </tr>
                         </thead>
                         <tbody>
-                           {occupancyData.byFloor.map((row) => {
-                              const bgColor =
-                                 row.occupancyRate >= 80
-                                    ? "bg-red-100 dark:bg-red-900"
-                                    : row.occupancyRate >= 60
-                                      ? "bg-yellow-100 dark:bg-yellow-900"
-                                      : "bg-green-100 dark:bg-green-900";
-                              return (
-                                 <tr key={row.floor} className="border-b border-neutral-200 dark:border-neutral-800">
-                                    <td className="py-2 px-4">{row.floor}</td>
-                                    <td className="text-right py-2 px-4">{row.bookedDesks}</td>
-                                    <td className="text-right py-2 px-4">{row.totalDesks}</td>
-                                    <td className={`text-right py-2 px-4 ${bgColor}`}>{row.occupancyRate}%</td>
-                                 </tr>
-                              );
-                           })}
+                           {occupancyData.byFloor.map((row) => (
+                              <tr key={row.floor} className="border-b border-neutral-200 dark:border-neutral-800">
+                                 <td className="py-2 px-4">{row.floor}</td>
+                                 <td className="text-right py-2 px-4">{row.bookedDesks}</td>
+                                 <td className="text-right py-2 px-4">{row.totalDesks}</td>
+                                 <td className="text-right py-2 px-4">{row.occupancyRate}%</td>
+                              </tr>
+                           ))}
                         </tbody>
                      </table>
                   </div>
@@ -154,22 +146,14 @@ export default async function OccupancyPage({
                            </tr>
                         </thead>
                         <tbody>
-                           {occupancyData.byWeekday.map((row) => {
-                              const bgColor =
-                                 row.occupancyRate >= 80
-                                    ? "bg-red-100 dark:bg-red-900"
-                                    : row.occupancyRate >= 60
-                                      ? "bg-yellow-100 dark:bg-yellow-900"
-                                      : "bg-green-100 dark:bg-green-900";
-                              return (
-                                 <tr key={row.weekday} className="border-b border-neutral-200 dark:border-neutral-800">
-                                    <td className="py-2 px-4">{row.weekday}</td>
-                                    <td className="text-right py-2 px-4">{row.bookedDesks}</td>
-                                    <td className="text-right py-2 px-4">{row.totalDesks}</td>
-                                    <td className={`text-right py-2 px-4 ${bgColor}`}>{row.occupancyRate}%</td>
-                                 </tr>
-                              );
-                           })}
+                           {occupancyData.byWeekday.map((row) => (
+                              <tr key={row.weekday} className="border-b border-neutral-200 dark:border-neutral-800">
+                                 <td className="py-2 px-4">{row.weekday}</td>
+                                 <td className="text-right py-2 px-4">{row.bookedDesks}</td>
+                                 <td className="text-right py-2 px-4">{row.totalDesks}</td>
+                                 <td className="text-right py-2 px-4">{row.occupancyRate}%</td>
+                              </tr>
+                           ))}
                         </tbody>
                      </table>
                   </div>
