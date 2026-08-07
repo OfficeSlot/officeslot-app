@@ -4,6 +4,14 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [4.0] - 2026-08-07
+
+### Added
+
+- Occupancy dashboard showing booked and total desks per floor and weekday
+- Date range filter for occupancy data
+- CSV export functionality for occupancy reports
+
 ## [3.1] - 2026-06-18
 
 ### Added
