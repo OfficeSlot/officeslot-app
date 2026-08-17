@@ -92,6 +92,11 @@ export default function BookPageClient({ suggestEnabled }: BookPageClientProps) 
                      className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
                   />
                </div>
+               {suggestEnabled && loadingSuggestion && (
+                  <div className="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md p-4">
+                     <p className="text-sm text-gray-600 dark:text-gray-400">Loading suggestion...</p>
+                  </div>
+               )}
                {suggestEnabled && suggestion && !loadingSuggestion && (
                   <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-md p-4">
                      <h3 className="text-sm font-medium text-blue-900 dark:text-blue-100 mb-2">
