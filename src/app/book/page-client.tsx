@@ -14,9 +14,10 @@ export default function BookPageClient({ suggestEnabled }: BookPageClientProps) 
 
    useEffect(() => {
       if (!suggestEnabled || !selectedDate || !selectedFloor) {
-         setSuggestion(null);
          return;
       }
+
+      let cancelled = false;
 
       const fetchSuggestion = async () => {
          setLoadingSuggestion(true);
@@ -25,15 +26,25 @@ export default function BookPageClient({ suggestEnabled }: BookPageClientProps) 
                `/api/desk-suggestion?date=${selectedDate}&floorId=${selectedFloor}`,
             );
             const data = await response.json();
-            setSuggestion(data.suggestion);
-         } catch (error) {
-            setSuggestion(null);
+            if (!cancelled) {
+               setSuggestion(data.suggestion);
+            }
+         } catch {
+            if (!cancelled) {
+               setSuggestion(null);
+            }
          } finally {
-            setLoadingSuggestion(false);
+            if (!cancelled) {
+               setLoadingSuggestion(false);
+            }
          }
       };
 
       fetchSuggestion();
+
+      return () => {
+         cancelled = true;
+      };
    }, [suggestEnabled, selectedDate, selectedFloor]);
 
    return (

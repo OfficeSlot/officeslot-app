@@ -8,7 +8,6 @@ export async function suggestDesk(userId: string, date: Date, floorId: string): 
       return null;
    }
 
-   const accountId = user[0].accountId;
    const teamId = user[0].teamId;
 
    const bookedDeskIds = await db
