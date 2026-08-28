@@ -4,6 +4,15 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [4.1] - 2026-08-28
+
+### Added
+
+- Desk suggestion feature on booking page
+- Server-side desk suggestion logic based on booking history
+- Desk suggestion API endpoint
+- Feature flag control for desk suggestions
+
 ## [4.0] - 2026-08-07
 
 ### Added
