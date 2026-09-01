@@ -7,6 +7,7 @@ export const auditActions = [
    "user_deactivated",
    "booking_created",
    "booking_cancelled",
+   "booking_released",
    "account_settings_changed",
    "sso_settings_changed",
    "feature_flag_enabled",

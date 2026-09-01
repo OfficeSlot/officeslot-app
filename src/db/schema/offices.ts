@@ -56,6 +56,9 @@ export const desks = pgTable(
       positionY: integer("position_y"),
       status: text("status", { enum: deskStatuses }).notNull().default("available"),
       zoneId: text("zone_id").references(() => zones.zoneId, { onDelete: "set null" }),
+      checkInToken: text("check_in_token")
+         .notNull()
+         .$defaultFn(() => crypto.randomUUID()),
       createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
    },
    (table) => [index("desks_floor_id_idx").on(table.floorId)],
