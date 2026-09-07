@@ -15,6 +15,8 @@ export const bookings = pgTable(
          .notNull()
          .references(() => users.userId, { onDelete: "cascade" }),
       date: timestamp("date", { mode: "date" }).notNull(),
+      status: text("status", { enum: ["active", "released"] }).notNull().default("active"),
+      checkedInAt: timestamp("checked_in_at", { mode: "date" }),
       createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
    },
    (table) => [
