@@ -4,6 +4,18 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [4.2] - 2026-09-25
+
+### Added
+
+- Mandatory QR check-in for all desk bookings
+- Check-in token for each desk
+- QR code scanning page at /check-in/[token]
+- Printable QR codes admin page at /admin/qr-codes
+- Auto-release of bookings without check-in by 10:00 office local time
+- Booking status field (active, released)
+- Cron endpoint at /api/cron/release-bookings
+
 ## [4.1] - 2026-08-28
 
 ### Added
