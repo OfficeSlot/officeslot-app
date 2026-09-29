@@ -1,4 +1,4 @@
-import { and, eq, isNull, lt } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "@/db/client";
 import { bookings, desks, floors, offices } from "@/db/schema";
 import { track } from "@/lib/analytics";
