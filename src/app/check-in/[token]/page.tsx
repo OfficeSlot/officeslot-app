@@ -53,17 +53,17 @@ async function checkInUser(token: string, userId: string, accountId: string) {
 }
 
 export default async function CheckInPage({ params }: { params: Promise<{ token: string }> }) {
+   const { token } = await params;
    const session = await auth();
    if (!session?.user?.email) {
-      redirect("/login");
+      redirect(`/login?callbackUrl=${encodeURIComponent(`/check-in/${token}`)}`);
    }
 
    const user = await db.select().from(users).where(eq(users.email, session.user.email)).limit(1);
    if (!user[0]) {
-      redirect("/login");
+      redirect(`/login?callbackUrl=${encodeURIComponent(`/check-in/${token}`)}`);
    }
 
-   const { token } = await params;
    const result = await checkInUser(token, user[0].userId, user[0].accountId);
 
    return (

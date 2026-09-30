@@ -47,7 +47,7 @@ export default async function QRCodesPage() {
    return (
       <div className="p-8">
          <h1 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white">Desk QR Codes</h1>
-         <QRCodesClient offices={officesWithFloorsAndDesks} />
+         <QRCodesClient offices={officesWithFloorsAndDesks} baseUrl={process.env.AUTH_URL || ""} />
       </div>
    );
 }
