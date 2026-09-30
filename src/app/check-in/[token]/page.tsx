@@ -13,7 +13,7 @@ async function checkInUser(token: string, userId: string, accountId: string) {
 
    const desk = await db.select().from(desks).where(eq(desks.checkInToken, token)).limit(1);
    if (!desk[0]) {
-      return { success: false, error: "Invalid check-in token" };
+      return { success: false, error: "This QR code is not recognized. Please scan the code at your desk or contact support." };
    }
 
    const booking = await db
