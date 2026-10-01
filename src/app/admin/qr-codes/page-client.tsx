@@ -21,7 +21,7 @@ type Office = {
    floors: Floor[];
 };
 
-export default function QRCodesClient({ offices }: { offices: Office[] }) {
+export default function QRCodesClient({ offices, baseUrl }: { offices: Office[]; baseUrl: string }) {
    const [qrCodes, setQrCodes] = useState<Map<string, string>>(new Map());
 
    useEffect(() => {
@@ -30,7 +30,7 @@ export default function QRCodesClient({ offices }: { offices: Office[] }) {
          for (const office of offices) {
             for (const floor of office.floors) {
                for (const desk of floor.desks) {
-                  const url = `${window.location.origin}/check-in/${desk.checkInToken}`;
+                  const url = `${baseUrl}/check-in/${desk.checkInToken}`;
                   const dataUrl = await QRCode.toDataURL(url, { width: 200 });
                   codes.set(desk.deskId, dataUrl);
                }
@@ -39,7 +39,7 @@ export default function QRCodesClient({ offices }: { offices: Office[] }) {
          setQrCodes(codes);
       }
       generateQRCodes();
-   }, [offices]);
+   }, [offices, baseUrl]);
 
    const handlePrint = () => {
       window.print();

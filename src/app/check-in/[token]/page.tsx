@@ -13,7 +13,7 @@ async function checkInUser(token: string, userId: string, accountId: string) {
 
    const desk = await db.select().from(desks).where(eq(desks.checkInToken, token)).limit(1);
    if (!desk[0]) {
-      return { success: false, error: "Invalid check-in token" };
+      return { success: false, error: "This QR code is not recognized. Please scan the code at your desk or contact support." };
    }
 
    const booking = await db
@@ -53,17 +53,17 @@ async function checkInUser(token: string, userId: string, accountId: string) {
 }
 
 export default async function CheckInPage({ params }: { params: Promise<{ token: string }> }) {
+   const { token } = await params;
    const session = await auth();
    if (!session?.user?.email) {
-      redirect("/login");
+      redirect(`/login?callbackUrl=${encodeURIComponent(`/check-in/${token}`)}`);
    }
 
    const user = await db.select().from(users).where(eq(users.email, session.user.email)).limit(1);
    if (!user[0]) {
-      redirect("/login");
+      redirect(`/login?callbackUrl=${encodeURIComponent(`/check-in/${token}`)}`);
    }
 
-   const { token } = await params;
    const result = await checkInUser(token, user[0].userId, user[0].accountId);
 
    return (
