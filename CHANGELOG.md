@@ -4,6 +4,14 @@ All notable changes to OfficeSlot will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [4.2.1] - 2026-10-02
+
+### Fixed
+
+- QR code check-in now works on Android Chrome by preserving the token through sign-in redirects
+- QR codes now use absolute HTTPS URLs from AUTH_URL environment variable for consistent cross-device scanning
+- Improved error message when check-in token is not recognized
+
 ## [4.2] - 2026-09-25
 
 ### Added
