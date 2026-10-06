@@ -6,6 +6,8 @@ import { db } from "@/db/client";
 import { users, teams, zones, desks, bookings, floors, offices } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 
+export const instant = false;
+
 export default async function TeamPage() {
    const session = await auth();
    if (!session?.user?.email) {
