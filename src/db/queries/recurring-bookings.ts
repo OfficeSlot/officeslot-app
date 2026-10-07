@@ -1,6 +1,6 @@
 import { and, eq, gte, lte, inArray } from "drizzle-orm";
 import { db } from "../client";
-import { recurringBookings, cancelledOccurrences } from "../schema";
+import { recurringBookings, cancelledOccurrences, desks, floors, offices } from "../schema";
 import { track } from "@/lib/analytics";
 
 export async function getRecurringSeries(seriesId: string) {
@@ -14,6 +14,27 @@ export async function getRecurringSeries(seriesId: string) {
 
 export async function getUserRecurringSeries(userId: string) {
    return db.select().from(recurringBookings).where(eq(recurringBookings.userId, userId));
+}
+
+export async function getUserRecurringSeriesWithDesks(userId: string) {
+   return db
+      .select({
+         seriesId: recurringBookings.seriesId,
+         weekday: recurringBookings.weekday,
+         startTime: recurringBookings.startTime,
+         endTime: recurringBookings.endTime,
+         startDate: recurringBookings.startDate,
+         endDate: recurringBookings.endDate,
+         deskName: desks.name,
+         floorName: floors.name,
+         officeName: offices.name,
+      })
+      .from(recurringBookings)
+      .innerJoin(desks, eq(recurringBookings.deskId, desks.deskId))
+      .innerJoin(floors, eq(desks.floorId, floors.floorId))
+      .innerJoin(offices, eq(floors.officeId, offices.officeId))
+      .where(eq(recurringBookings.userId, userId))
+      .orderBy(recurringBookings.weekday, recurringBookings.startTime);
 }
 
 export async function createRecurringSeries(data: {

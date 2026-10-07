@@ -57,10 +57,10 @@ export async function suggestDesk(userId: string, date: Date, floorId: string): 
             .where(and(eq(bookings.date, date), sql`${bookings.userId} IN ${teammateIds}`));
 
          const teammateDeskIds = teammateBookings.map((b) => b.deskId);
-         const teammateDesksWithZones = await db
-            .select()
-            .from(desks)
-            .where(sql`${desks.deskId} IN ${teammateDeskIds}`);
+         const teammateDesksWithZones =
+            teammateDeskIds.length > 0
+               ? await db.select().from(desks).where(sql`${desks.deskId} IN ${teammateDeskIds}`)
+               : [];
 
          const teammateZones = [...new Set(teammateDesksWithZones.map((d) => d.zoneId).filter(Boolean))];
 

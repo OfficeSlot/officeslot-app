@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, gte } from "drizzle-orm";
 import { db } from "../client";
 import { parkingSpaces, parkingBookings } from "../schema";
 
@@ -48,6 +48,18 @@ export async function getParkingBookingsByUser(userId: string) {
       orderBy: (parkingBookings, { desc }) => [desc(parkingBookings.date)],
       with: {
          parkingSpace: true,
+      },
+   });
+}
+
+export async function getUpcomingParkingBookingsByUser(userId: string, from: Date) {
+   return db.query.parkingBookings.findMany({
+      where: and(eq(parkingBookings.userId, userId), gte(parkingBookings.date, from)),
+      orderBy: (parkingBookings, { asc }) => [asc(parkingBookings.date)],
+      with: {
+         parkingSpace: {
+            with: { office: true },
+         },
       },
    });
 }

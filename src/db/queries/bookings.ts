@@ -1,6 +1,6 @@
-import { and, eq, gte } from "drizzle-orm";
+import { and, eq, gte, lt } from "drizzle-orm";
 import { db } from "../client";
-import { bookings } from "../schema";
+import { bookings, desks, floors, offices, users } from "../schema";
 import { track } from "@/lib/analytics";
 import { writeAuditLog } from "@/lib/audit-log";
 
@@ -85,4 +85,43 @@ export async function getUpcomingBookings(userId: string) {
       .from(bookings)
       .where(and(eq(bookings.userId, userId), gte(bookings.date, now)))
       .orderBy(bookings.date);
+}
+
+export async function getUpcomingBookingsWithDesks(userId: string, from: Date) {
+   return db
+      .select({
+         bookingId: bookings.bookingId,
+         date: bookings.date,
+         status: bookings.status,
+         checkedInAt: bookings.checkedInAt,
+         deskName: desks.name,
+         floorName: floors.name,
+         officeName: offices.name,
+      })
+      .from(bookings)
+      .innerJoin(desks, eq(bookings.deskId, desks.deskId))
+      .innerJoin(floors, eq(desks.floorId, floors.floorId))
+      .innerJoin(offices, eq(floors.officeId, offices.officeId))
+      .where(and(eq(bookings.userId, userId), gte(bookings.date, from)))
+      .orderBy(bookings.date);
+}
+
+export async function getAccountBookingsInRange(accountId: string, from: Date, to: Date) {
+   return db
+      .select({
+         bookingId: bookings.bookingId,
+         status: bookings.status,
+         checkedInAt: bookings.checkedInAt,
+         deskName: desks.name,
+         floorName: floors.name,
+         officeName: offices.name,
+         userName: users.fullName,
+      })
+      .from(bookings)
+      .innerJoin(desks, eq(bookings.deskId, desks.deskId))
+      .innerJoin(floors, eq(desks.floorId, floors.floorId))
+      .innerJoin(offices, eq(floors.officeId, offices.officeId))
+      .innerJoin(users, eq(bookings.userId, users.userId))
+      .where(and(eq(offices.accountId, accountId), gte(bookings.date, from), lt(bookings.date, to)))
+      .orderBy(offices.name, floors.floorNumber, desks.name);
 }

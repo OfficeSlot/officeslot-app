@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import { getOccupancyData } from "@/app/admin/occupancy/actions";
+import { getOccupancyData } from "@/app/(app)/admin/occupancy/actions";
 
 export async function GET(request: NextRequest) {
    const session = await auth();
