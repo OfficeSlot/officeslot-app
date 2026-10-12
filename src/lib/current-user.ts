@@ -5,9 +5,11 @@ import { auth } from "@/lib/auth";
 import { db } from "@/db/client";
 import { getAccountById } from "@/db/queries/accounts";
 import { getUserByEmail, getUserById } from "@/db/queries/users";
-import { users, type accounts } from "@/db/schema";
+import { and, eq } from "drizzle-orm";
+import { teams, users, type accounts } from "@/db/schema";
 
 export const demoAccountId = "acc_demo";
+const demoTeamId = "tem_demo_product";
 
 export type CurrentUser = typeof users.$inferSelect & {
    account: typeof accounts.$inferSelect;
@@ -24,12 +26,16 @@ function fullNameFromEmail(email: string): string {
    return name || localPart;
 }
 
-/** Every signed-in person without a OfficeSlot user joins the demo workspace as an admin. */
+/** Every signed-in person without a OfficeSlot user joins the demo workspace as an admin, in its Product team when it exists. */
 async function joinDemoAccount(userId: string, email: string) {
    const demoAccount = await getAccountById(demoAccountId);
    if (!demoAccount) {
       return undefined;
    }
+
+   const demoTeam = await db.query.teams.findFirst({
+      where: and(eq(teams.teamId, demoTeamId), eq(teams.accountId, demoAccount.accountId)),
+   });
 
    await db
       .insert(users)
@@ -40,6 +46,7 @@ async function joinDemoAccount(userId: string, email: string) {
          fullName: fullNameFromEmail(email),
          role: "admin",
          status: "active",
+         teamId: demoTeam?.teamId,
       })
       .onConflictDoNothing();
 
