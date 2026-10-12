@@ -5,6 +5,7 @@ import { db } from "@/db/client";
 import { accounts, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { writeAuditLog } from "@/lib/audit-log";
+import { demoAccountId } from "@/lib/current-user";
 
 export async function updateAccountSettings(
    accountId: string,
@@ -53,6 +54,10 @@ export async function updateSsoSettings(
 
    if (!currentUser || currentUser.role !== "admin") {
       throw new Error("Unauthorized");
+   }
+
+   if (accountId === demoAccountId) {
+      throw new Error("SSO settings are locked in the demo workspace.");
    }
 
    await db
