@@ -8,7 +8,6 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 
 export const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-/** Booking dates are stored as midnight UTC, so they are formatted in UTC. */
 export function formatDate(date: Date): string {
    return dateFormat.format(date);
 }
