@@ -1,18 +1,16 @@
 "use server";
 
+import { AuthError } from "next-auth";
+import { redirect } from "next/navigation";
 import { signIn } from "@/lib/auth";
-import { getAccountByDomain } from "@/db/queries/accounts";
 
-export async function requestMagicLink(formData: FormData) {
-   await signIn("nodemailer", formData);
-}
-
-export async function checkSsoRequired(email: string): Promise<boolean> {
-   const domain = email.split("@")[1];
-   if (!domain) {
-      return false;
+export async function signInWithEmail(formData: FormData) {
+   try {
+      await signIn("credentials", { email: formData.get("email"), redirectTo: "/dashboard" });
+   } catch (error) {
+      if (error instanceof AuthError) {
+         redirect("/login?error=invalid-email");
+      }
+      throw error;
    }
-
-   const account = await getAccountByDomain(domain);
-   return account !== undefined && account.ssoEnforced !== 0;
 }

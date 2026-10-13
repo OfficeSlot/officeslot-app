@@ -1,39 +1,32 @@
-import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import NextAuth from "next-auth";
-import Nodemailer from "next-auth/providers/nodemailer";
+import Credentials from "next-auth/providers/credentials";
+import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
-import { authAccounts, authSessions, authUsers, authVerificationTokens } from "@/db/schema";
+import { authUsers, users } from "@/db/schema";
+import { writeAuditLog } from "@/lib/audit-log";
 
-const emailFrom = process.env.EMAIL_FROM;
-const mailgunDomain = process.env.MAILGUN_DOMAIN;
-const mailgunApiKey = process.env.MAILGUN_API_KEY;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function sendMagicLink(identifier: string, url: string) {
-   if (!mailgunApiKey || !mailgunDomain || !emailFrom) {
-      console.log(`Magic link for ${identifier}: ${url}`);
-      return;
+function normalizeEmail(value: unknown): string | null {
+   if (typeof value !== "string") {
+      return null;
    }
+   const email = value.trim().toLowerCase();
+   return emailPattern.test(email) ? email : null;
+}
 
-   const host = process.env.MAILGUN_REGION === "eu" ? "api.eu.mailgun.net" : "api.mailgun.net";
-   const href = url.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-   const body = new URLSearchParams({
-      from: emailFrom,
-      to: identifier,
-      subject: "Sign in to OfficeSlot",
-      text: `Sign in to OfficeSlot:\n\n${url}\n`,
-      html: `<p><a href="${href}">Sign in to OfficeSlot</a></p><p>${href}</p>`,
-   });
-   const response = await fetch(`https://${host}/v3/${mailgunDomain}/messages`, {
-      method: "POST",
-      headers: {
-         Authorization: `Basic ${Buffer.from(`api:${mailgunApiKey}`).toString("base64")}`,
-      },
-      body,
-   });
-
-   if (!response.ok) {
-      throw new Error(`Mailgun rejected the sign-in email (${response.status})`);
+/** Returns the auth user for the email, creating it on first sign-in so the id stays stable per email. */
+async function findOrCreateAuthUser(email: string) {
+   const [created] = await db
+      .insert(authUsers)
+      .values({ email })
+      .onConflictDoNothing({ target: authUsers.email })
+      .returning();
+   if (created) {
+      return created;
    }
+   const [existing] = await db.select().from(authUsers).where(eq(authUsers.email, email)).limit(1);
+   return existing;
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -45,31 +38,31 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
          console.error("auth", authError.name, authError.message);
       },
    },
-   adapter: DrizzleAdapter(db, {
-      usersTable: authUsers,
-      accountsTable: authAccounts,
-      sessionsTable: authSessions,
-      verificationTokensTable: authVerificationTokens,
-   }),
+   session: { strategy: "jwt" },
    providers: [
-      Nodemailer({
-         server: "smtp://127.0.0.1:25",
-         from: emailFrom || "OfficeSlot <noreply@officeslot.example>",
-         async sendVerificationRequest({ identifier, url }) {
-            await sendMagicLink(identifier, url);
+      Credentials({
+         credentials: {
+            email: { label: "Email address", type: "email" },
+         },
+         async authorize(credentials) {
+            const email = normalizeEmail(credentials?.email);
+            if (!email) {
+               return null;
+            }
+            const authUser = await findOrCreateAuthUser(email);
+            if (!authUser?.email) {
+               return null;
+            }
+            return { id: authUser.id, email: authUser.email, name: authUser.name };
          },
       }),
    ],
    pages: {
       signIn: "/login",
-      verifyRequest: "/login/verify",
    },
    callbacks: {
       async signIn({ user }) {
          if (user.email) {
-            const { writeAuditLog } = await import("@/lib/audit-log");
-            const { users } = await import("@/db/schema");
-            const { eq } = await import("drizzle-orm");
             const result = await db.select().from(users).where(eq(users.email, user.email)).limit(1);
             const dbUser = result[0];
             if (dbUser) {
@@ -83,6 +76,22 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             }
          }
          return true;
+      },
+      jwt({ token, user }) {
+         if (user) {
+            token.sub = user.id;
+            token.email = user.email;
+         }
+         return token;
+      },
+      session({ session, token }) {
+         if (token.sub) {
+            session.user.id = token.sub;
+         }
+         if (token.email) {
+            session.user.email = token.email;
+         }
+         return session;
       },
    },
 });
