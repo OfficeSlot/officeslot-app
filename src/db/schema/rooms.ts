@@ -40,3 +40,22 @@ export const roomBookings = pgTable(
       index("room_bookings_user_id_idx").on(table.userId),
    ],
 );
+
+export const outlookEventSync = pgTable(
+   "outlook_event_sync",
+   {
+      syncId: text("sync_id")
+         .primaryKey()
+         .$defaultFn(() => `osync_${crypto.randomUUID()}`),
+      bookingId: text("booking_id")
+         .notNull()
+         .references(() => roomBookings.bookingId, { onDelete: "cascade" }),
+      outlookEventId: text("outlook_event_id").notNull(),
+      etag: text("etag"),
+      lastSyncedAt: timestamp("last_synced_at", { mode: "date" }).notNull().defaultNow(),
+   },
+   (table) => [
+      index("outlook_event_sync_booking_id_idx").on(table.bookingId),
+      index("outlook_event_sync_outlook_event_id_idx").on(table.outlookEventId),
+   ],
+);
