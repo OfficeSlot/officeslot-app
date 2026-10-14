@@ -7,6 +7,14 @@ interface OutlookEvent {
    location?: { displayName: string };
 }
 
+interface GraphCalendarEvent {
+   id: string;
+   subject: string;
+   start: { dateTime: string; timeZone: string };
+   end: { dateTime: string; timeZone: string };
+   "@odata.etag": string;
+}
+
 async function getAccessToken(): Promise<string | null> {
    const clientId = process.env.OUTLOOK_CLIENT_ID;
    const clientSecret = process.env.OUTLOOK_CLIENT_SECRET;
@@ -115,5 +123,82 @@ export async function deleteOutlookEvent(
       console.error(
          `Failed to delete Outlook event: ${response.status} ${response.statusText}`
       );
+   }
+}
+
+async function fetchOutlookEvents(
+   roomEmail: string
+): Promise<GraphCalendarEvent[]> {
+   const token = await getAccessToken();
+   if (!token) return [];
+
+   const response = await fetch(
+      `${GRAPH_API_BASE}/users/${roomEmail}/calendar/events`,
+      {
+         headers: { Authorization: `Bearer ${token}` },
+      }
+   );
+
+   if (!response.ok) {
+      console.error(
+         `Failed to fetch Outlook events: ${response.status} ${response.statusText}`
+      );
+      return [];
+   }
+
+   const data = await response.json();
+   return data.value || [];
+}
+
+function resolveConflict(
+   _localBooking: unknown,
+   _remoteEvent: GraphCalendarEvent
+): void {
+   throw new Error("Not implemented");
+}
+
+export async function pullFromOutlook(roomId: string): Promise<void> {
+   const db = (await import("@/db")).db;
+   const { rooms, roomBookings, outlookEventSync } = await import(
+      "@/db/schema"
+   );
+   const { eq } = await import("drizzle-orm");
+
+   const room = await db.query.rooms.findFirst({
+      where: eq(rooms.roomId, roomId),
+   });
+
+   if (!room) {
+      throw new Error(`Room not found: ${roomId}`);
+   }
+
+   const roomEmail = `${room.name.toLowerCase().replace(/\s+/g, "-")}@example.com`;
+   const events = await fetchOutlookEvents(roomEmail);
+
+   const syncRecords = await db.query.outlookEventSync.findMany({
+      where: eq(roomBookings.roomId, roomId),
+      with: { booking: true },
+   });
+
+   const syncMap = new Map(
+      syncRecords.map((s) => [s.outlookEventId, s])
+   );
+
+   for (const event of events) {
+      const existing = syncMap.get(event.id);
+
+      if (existing) {
+         if (existing.etag !== event["@odata.etag"]) {
+            const localBooking = await db.query.roomBookings.findFirst({
+               where: eq(roomBookings.bookingId, existing.bookingId),
+            });
+
+            if (localBooking) {
+               resolveConflict(localBooking, event);
+            }
+         }
+      } else {
+         console.log(`New event from Outlook: ${event.id}`);
+      }
    }
 }
