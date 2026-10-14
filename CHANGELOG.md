@@ -48,7 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Audit log tracking for account activity
 - Audit log entries for user sign-in, role changes, invitations, and deactivations
 - Audit log entries for booking creation and cancellation
-- Audit log entries for account and SSO settings changes
+- Audit log entries for account and single sign-on settings changes
 - Audit log entries for feature flag enablement
 - Admin page for viewing audit log entries
 - CSV export functionality for audit log
@@ -78,18 +78,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 
 - Sign-in form now correctly sends magic link emails
-- SSO requirement check now only blocks sign-in when account exists and has SSO enforced
+- Single sign-on requirement check now only blocks sign-in when account exists and has single sign-on enforced
 
 ## [2.0] - 2026-04-17
 
 ### Added
 
-- SAML single sign-on configuration for enterprise accounts
-- SSO enforcement option to require SSO for account domains
-- SSO settings page for administrators
+- Single sign-on configuration for enterprise accounts
+- Single sign-on enforcement option to require single sign-on for account domains
+- Single sign-on settings page for administrators
 - Microsoft Entra ID setup guide documentation
-- Account-level SSO configuration fields (IdP entity ID, SSO URL, certificate)
-- SAML assertion consumer service endpoint
+- Account-level single sign-on configuration fields (identity provider entity identifier, single sign-on URL, certificate)
+- Single sign-on assertion consumer service endpoint
 
 ## [1.2] - 2026-03-27
 
@@ -105,7 +105,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- Responsive mobile web UI for desk booking
+- Responsive mobile web interface for desk booking
 - Platform tracking (web vs mobile_web) in analytics events
 - User agent detection for all event tracking
 
@@ -168,12 +168,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- Account management data model with stable IDs
+- Account management data model with stable identifiers
 - User model with roles (admin, member) and account relationships
 - Office location models (offices, floors, desks)
 - Desk status tracking (available, unavailable, maintenance)
 - Email authentication with NextAuth.js magic links
-- Basic dashboard UI with protected routes
+- Basic dashboard interface with protected routes
 - SQLite database with Drizzle ORM
 - Database indexes for foreign keys
 

@@ -1,11 +1,11 @@
-# Microsoft Entra ID SSO Setup
+# Microsoft Entra ID single sign-on setup
 
-This guide walks through configuring SAML single sign-on with Microsoft Entra ID (formerly Azure Active Directory).
+This guide walks through configuring single sign-on with Microsoft Entra ID (formerly Azure Active Directory).
 
 ## Prerequisites
 
 - Microsoft Entra ID tenant with administrative access
-- OfficeSlot account with SSO enabled
+- OfficeSlot account with single sign-on enabled
 
 ## Step 1: Create Enterprise Application
 
@@ -17,10 +17,10 @@ This guide walks through configuring SAML single sign-on with Microsoft Entra ID
 6. Select **Integrate any other application you don't find in the gallery (Non-gallery)**
 7. Click **Create**
 
-## Step 2: Configure SAML
+## Step 2: Configure single sign-on
 
 1. In your OfficeSlot enterprise application, select **Single sign-on** from the left menu
-2. Select **SAML** as the single sign-on method
+2. Select **SAML** as the single sign-on method (Microsoft's own label)
 3. In section 1 (Basic SAML Configuration), click **Edit**:
    - **Identifier (Entity ID)**: `https://officeslot.example/api/sso/saml/metadata`
    - **Reply URL (Assertion Consumer Service URL)**: `https://officeslot.example/api/sso/saml/acs`
@@ -36,12 +36,12 @@ This guide walks through configuring SAML single sign-on with Microsoft Entra ID
 ## Step 4: Configure OfficeSlot
 
 1. Sign in to OfficeSlot as an administrator
-2. Navigate to **Admin > SSO Settings**
+2. Navigate to **Admin > Single sign-on settings**
 3. Enter the following values:
-   - **IdP Entity ID**: Paste the Microsoft Entra Identifier
-   - **SSO URL**: Paste the Login URL
+   - **Identity provider entity identifier**: Paste the Microsoft Entra Identifier
+   - **Single sign-on URL**: Paste the Login URL
    - **Certificate**: Open the downloaded certificate file and paste its contents
-4. Optionally, check **Enforce SSO for all users** to require SSO for your domain
+4. Optionally, check **Enforce single sign-on for all users** to require single sign-on for your domain
 5. Click **Save Settings**
 
 ## Step 5: Assign Users
@@ -65,4 +65,4 @@ This guide walks through configuring SAML single sign-on with Microsoft Entra ID
 - Ensure the certificate is properly formatted with BEGIN and END markers
 - Verify that the Reply URL matches exactly (including trailing slash)
 - Check that users are assigned to the application in Entra ID
-- Review the SAML assertion in browser developer tools for debugging
+- Review the single sign-on assertion in browser developer tools for debugging

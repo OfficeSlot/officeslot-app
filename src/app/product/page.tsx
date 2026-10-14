@@ -124,7 +124,7 @@ export default function ProductPage() {
                </thead>
                <tbody>
                   <tr>
-                     <td className="border-b border-[#e4e7eb] px-3 py-[9px]">SMB</td>
+                     <td className="border-b border-[#e4e7eb] px-3 py-[9px]">Small business</td>
                      <td className="border-b border-[#e4e7eb] px-3 py-[9px]">Under 200 employees</td>
                      <td className="border-b border-[#e4e7eb] px-3 py-[9px]">Monthly or quarterly</td>
                   </tr>

@@ -9,13 +9,13 @@ export default async function SsoSettingsPage() {
 
    return (
       <div>
-         <h1 className="mb-6 text-3xl font-bold text-gray-900 dark:text-white">SSO Settings</h1>
+         <h1 className="mb-6 text-3xl font-bold text-gray-900 dark:text-white">Single sign-on settings</h1>
          <div className="space-y-6">
             <div className="rounded-lg border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-950">
-               <h2 className="mb-4 text-xl font-semibold">SAML Configuration</h2>
+               <h2 className="mb-4 text-xl font-semibold">Single sign-on configuration</h2>
                {locked && (
                   <p className="mb-4 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
-                     SSO settings are locked in the demo workspace.
+                     Single sign-on settings are locked in the demo workspace.
                   </p>
                )}
                <form className="space-y-4">
@@ -25,7 +25,7 @@ export default async function SsoSettingsPage() {
                            htmlFor="idpEntityId"
                            className="block text-sm font-medium text-neutral-900 dark:text-neutral-100"
                         >
-                           IdP Entity ID
+                           Identity provider entity identifier
                         </label>
                         <input
                            id="idpEntityId"
@@ -41,7 +41,7 @@ export default async function SsoSettingsPage() {
                            htmlFor="ssoUrl"
                            className="block text-sm font-medium text-neutral-900 dark:text-neutral-100"
                         >
-                           SSO URL
+                           Single sign-on URL
                         </label>
                         <input
                            id="ssoUrl"
@@ -80,7 +80,7 @@ export default async function SsoSettingsPage() {
                            htmlFor="ssoEnforced"
                            className="ml-2 block text-sm text-neutral-900 dark:text-neutral-100"
                         >
-                           Enforce SSO for all users
+                           Enforce single sign-on for all users
                         </label>
                      </div>
                   </fieldset>
