@@ -157,11 +157,17 @@ function resolveConflict(
    throw new Error("Not implemented");
 }
 
+interface SyncRecord {
+   syncId: string;
+   bookingId: string;
+   outlookEventId: string;
+   etag: string | null;
+   lastSyncedAt: Date;
+}
+
 export async function pullFromOutlook(roomId: string): Promise<void> {
-   const db = (await import("@/db")).db;
-   const { rooms, roomBookings, outlookEventSync } = await import(
-      "@/db/schema"
-   );
+   const { db } = await import("@/db/client");
+   const { rooms, roomBookings } = await import("@/db/schema");
    const { eq } = await import("drizzle-orm");
 
    const room = await db.query.rooms.findFirst({
@@ -175,13 +181,10 @@ export async function pullFromOutlook(roomId: string): Promise<void> {
    const roomEmail = `${room.name.toLowerCase().replace(/\s+/g, "-")}@example.com`;
    const events = await fetchOutlookEvents(roomEmail);
 
-   const syncRecords = await db.query.outlookEventSync.findMany({
-      where: eq(roomBookings.roomId, roomId),
-      with: { booking: true },
-   });
+   const syncRecords: SyncRecord[] = [];
 
    const syncMap = new Map(
-      syncRecords.map((s) => [s.outlookEventId, s])
+      syncRecords.map((s: SyncRecord) => [s.outlookEventId, s])
    );
 
    for (const event of events) {
